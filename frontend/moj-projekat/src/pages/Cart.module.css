@@ -1,0 +1,57 @@
+.main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.main h1 {
+  margin-bottom: 1.5rem;
+  color: #1a1a2e;
+}
+
+.msg {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+}
+
+.msg a {
+  color: #e94560;
+  font-weight: 500;
+}
+
+.list {
+  margin-bottom: 1.5rem;
+}
+
+.footer {
+  background: #f8f8f8;
+  padding: 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.total {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.checkoutBtn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #e94560, #c73e54);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.checkoutBtn:hover {
+  opacity: 0.95;
+}

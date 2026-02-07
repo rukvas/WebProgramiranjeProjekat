@@ -1,0 +1,32 @@
+# Okruženje i tajne
+.env
+.env.local
+*.env
+
+# Python (backend)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Node (frontend)
+node_modules/
+dist/
+*.local
+
+# Logovi
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.sw?
+
+# Docker (opciono – ako ne želiš da komituješ neke volume podatke, ostavi ovako)
+# (nema šta posebno za Docker u repo)
