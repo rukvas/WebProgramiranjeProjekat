@@ -1,7 +1,9 @@
 import os
 import time
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_file
 from flask_cors import CORS
+from flask_swagger_ui import get_swaggerui_blueprint
+
 
 from config import Config
 from models import db
@@ -20,6 +22,25 @@ def create_app():
     @app.route("/api/health")
     def health():
         return jsonify({"ok": True})
+
+    @app.route("/openapi.yaml")
+    def serve_openapi_yaml():
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(base_dir, "openapi.yaml")
+        if not os.path.exists(path):
+            path = os.path.join(base_dir, "..", "openapi.yaml")
+        return send_file(os.path.abspath(path))
+
+    SWAGGER_URL = '/restapi'
+    API_URL = '/openapi.yaml'
+    swaggerui_blueprint = get_swaggerui_blueprint(
+        SWAGGER_URL,
+        API_URL,
+        config={
+            'app_name': "API Dokumentacija"
+        }
+    )
+    app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
 
     @app.errorhandler(Exception)
     def handle_error(e):
